@@ -17,9 +17,7 @@ app.use(express.json());
 // Routes here later
 // --
 
-app.use((req, res) => {
-    res.status(404).json({ error: 'Route not found' });
-});
+
 
 app.post('/signup', async (req, res) => {
     const { username, password } = req.body;
@@ -82,7 +80,9 @@ app.post('/posts', async (req, res) => {
 
 
 
-
+app.use((req, res) => {
+    res.status(404).json({ error: 'Route not found' });
+});
 
 const PORT = process.env.PORT || 3000;
 app.listen(PORT, () => {
